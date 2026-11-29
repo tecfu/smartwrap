@@ -4,6 +4,13 @@ All notable changes to `smartwrap`, newest release first.
 History is derived from git between releases (tags `v<version>`);
 untagged history before v1.2.2 is in the git log.
 
+## 4.0.1 (2026-11-29)
+
+**Fixed**
+
+- Preserve trailing text when ANSI escape sequences and astral Unicode characters occur together. The ANSI restoration slice now uses UTF-16 offsets consistently, preventing dropped characters and lone surrogates (#29, #30).
+- Added regression coverage for all reported cases, multiple astral characters, and trailing ANSI reset sequences.
+
 ## 4.0.0 (2026-09-20)
 
 **Breaking**
