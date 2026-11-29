@@ -179,5 +179,15 @@ module.exports = [
     "input": "𝒳\x1b[1mabc",
     "width": 20,
     "output": "𝒳\x1b[1mabc"
+  },
+  {
+    "input": "😀🚀\x1b[1mabc",
+    "width": 20,
+    "output": "😀🚀\x1b[1mabc"
+  },
+  {
+    "input": "\x1b[32mabc😀\x1b[39m",
+    "width": 20,
+    "output": "\x1b[32mabc😀\x1b[39m"
   }
 ]
