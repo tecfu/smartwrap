@@ -147,6 +147,16 @@ module.exports = [
     "output": "苹果\n片"
   },
   {
+    "input": "a\u001b[31mb😀",
+    "width": 10,
+    "output": "a\u001b[31mb😀"
+  },
+  {
+    "input": "𝒳\u001b[1mabc",
+    "width": 20,
+    "output": "𝒳\u001b[1mabc"
+  },
+  {
     "input": "break at word",
     "width": 10,
     "minWidth": 1,

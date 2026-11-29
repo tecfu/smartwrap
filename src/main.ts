@@ -191,8 +191,9 @@ const wrap = (input: string, options?: SmartwrapOptions): string => {
 
 const splitAnsiInput = (text: string): string[] => {
   const matches: AnsiMatch[] = []
+  // RegExp and String.substring use UTF-16 offsets, not code point counts.
+  const textLength = text.length
   const textArr = [...text]
-  const textLength = textArr.length
 
   let result: RegExpExecArray | null
   while ((result = ANSIRegex.exec(text)) !== null) {
