@@ -64,3 +64,17 @@ if(typeof global.save !== 'undefined' && global.save){
 }
 
 module.exports = Tests;
+
+describe('Grapheme boundaries', () => {
+  it('keeps a vowel sign with its consonant', () => {
+    expect(smartwrap('aकिb', { width: 2, breakword: true })).to.equal('a\nकि\nb');
+  });
+
+  it('keeps a conjunct together even when wider than the line', () => {
+    expect(smartwrap('aस्त्रीb', { width: 3, breakword: true })).to.equal('a\nस्त्री\nb');
+  });
+
+  it('preserves a family emoji on its own line', () => {
+    expect(smartwrap('👨‍👩‍👧‍👦', { width: 4, breakword: true })).to.equal('👨‍👩‍👧‍👦');
+  });
+});
