@@ -1,6 +1,8 @@
 import stripAnsi from 'strip-ansi'
 import breakword from 'breakword'
 
+const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+
 // Display width for ANSI-free text, summed per Unicode code point.
 const displayWidth = (input: string): number =>
   [...input].reduce((sum, char) => sum + breakword.width(char), 0)
@@ -145,8 +147,8 @@ const wrap = (input: string, options?: SmartwrapOptions): string => {
         let chunk = ''
         let chunkWidth = 0
 
-        for (const character of word) {
-          const characterWidth = breakword.width(character)
+        for (const { segment: character } of graphemes.segment(word)) {
+          const characterWidth = displayWidth(character)
           if (chunk !== '' && chunkWidth + characterWidth > lineLength) {
             chunks.push(chunk)
             chunk = ''
@@ -157,6 +159,18 @@ const wrap = (input: string, options?: SmartwrapOptions): string => {
         }
         if (chunk !== '') {
           chunks.push(chunk)
+        }
+
+        // A single oversized cluster cannot be split or queued again.
+        // Let it overflow on its own line without losing any code points.
+        if (chunks.length === 1) {
+          if (lines[currentLine].length > 0) {
+            lines.push([])
+            currentLine++
+          }
+          lines[currentLine].push(word)
+          spacesUsed = wordLength + 1
+          break
         }
 
         // concat rather than unshift(...chunks): a long word can produce more
